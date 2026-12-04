@@ -1,0 +1,35 @@
+{
+  "name": "edgar-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for SEC EDGAR filings and XBRL financial data",
+  "main": "dist/index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "tsc",
+    "prepare": "tsc"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dipak8959/edgar-mcp.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/dipak8959/edgar-mcp/issues"
+  },
+  "homepage": "https://github.com/dipak8959/edgar-mcp#readme",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  },
+  "type": "module",
+  "bin": {
+    "edgar-mcp": "dist/index.js"
+  },
+  "files": "[\"dist\"]"
+}
