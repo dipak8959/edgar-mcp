@@ -1,9 +1,8 @@
-#!/usr/bin/env node
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
-import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
 import { fetchJson, fetchText, htmlToText, listFilings, resolveCik, searchCompanies } from "./edgar.js";
 
+export function createServer() {
 const server = new McpServer({ name: "edgar-mcp", version: "1.0.0" });
 const ok = (data: unknown) => ({ content: [{ type: "text" as const, text: typeof data === "string" ? data : JSON.stringify(data, null, 2) }] });
 const wrap = <A>(fn: (a: A) => Promise<unknown>) => async (a: A) => {
@@ -162,4 +161,5 @@ server.registerTool("full_text_search", {
   };
 }));
 
-await server.connect(new StdioServerTransport());
+return server;
+}

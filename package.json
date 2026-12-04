@@ -2,11 +2,12 @@
   "name": "edgar-mcp",
   "version": "1.0.0",
   "description": "MCP server for SEC EDGAR filings and XBRL financial data",
-  "main": "dist/index.js",
+  "main": "dist/stdio.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "build": "tsc",
-    "prepare": "tsc"
+    "prepare": "tsc",
+    "start": "node dist/http.js"
   },
   "repository": {
     "type": "git",
@@ -29,7 +30,7 @@
   },
   "type": "module",
   "bin": {
-    "edgar-mcp": "dist/index.js"
+    "edgar-mcp": "dist/stdio.js"
   },
   "files": "[\"dist\"]"
 }

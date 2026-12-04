@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: edgar-mcp
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: EDGAR_USER_AGENT
+        sync: false   # e.g. "Your Name you@example.com"
+      - key: MCP_PATH_TOKEN
+        generateValue: true   # connector URL becomes https://<app>/<token>/mcp
